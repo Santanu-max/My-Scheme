@@ -1,0 +1,205 @@
+.find-scheme-page {
+  position: relative;
+  min-height: calc(100vh - 76px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.1), transparent 28%),
+    linear-gradient(180deg, #f6faf7 0%, #ffffff 55%, #f6faf7 100%);
+}
+
+.find-scheme-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 999px;
+  filter: blur(70px);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.find-scheme-glow-one {
+  top: 90px;
+  left: -180px;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.find-scheme-glow-two {
+  right: -180px;
+  bottom: 80px;
+  background: rgba(34, 197, 94, 0.16);
+}
+
+.scheme-search-panel {
+  position: relative;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 18px;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.045);
+}
+
+.scheme-search-form {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.scheme-search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.scheme-search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.scheme-search-input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #cbd5e1;
+  border-radius: 13px;
+  background: #fff;
+  padding: 0 42px 0 44px;
+  color: #0f172a;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.scheme-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.scheme-search-input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+}
+
+.scheme-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  place-items: center;
+  border-radius: 999px;
+  color: #64748b;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.scheme-search-clear:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.scheme-search-submit {
+  flex-shrink: 0;
+  min-height: 48px;
+  border-radius: 13px;
+  background: #15803d;
+  padding: 0 20px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background 0.18s, transform 0.18s;
+}
+
+.scheme-search-submit:hover {
+  background: #166534;
+  transform: translateY(-1px);
+}
+
+.scheme-search-submit:focus-visible,
+.scheme-search-clear:focus-visible {
+  outline: 3px solid rgba(22, 163, 74, 0.25);
+  outline-offset: 2px;
+}
+
+.scheme-search-hint {
+  margin: 10px 2px 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.scheme-wizard-card {
+  position: relative;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.97);
+  padding: 22px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.07);
+  backdrop-filter: blur(18px);
+}
+
+@media (min-width: 640px) {
+  .scheme-search-panel {
+    padding: 22px;
+  }
+
+  .scheme-wizard-card {
+    padding: 34px;
+  }
+}
+
+@media (max-width: 520px) {
+  .scheme-search-form {
+    flex-direction: column;
+  }
+
+  .scheme-search-submit {
+    width: 100%;
+  }
+
+  .scheme-wizard-card {
+    padding: 18px;
+    border-radius: 22px;
+  }
+}
+
+.choice-btn {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  padding: 13px 16px;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s, border-color 0.16s, background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+
+.choice-btn:hover {
+  transform: translateY(-2px);
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #047857;
+}
+
+.choice-btn.selected {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+  color: #047857;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.16);
+}
+
+.choice-btn:focus-visible {
+  outline: 3px solid rgba(16, 185, 129, 0.25);
+  outline-offset: 2px;
+}

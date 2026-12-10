@@ -1,0 +1,28 @@
+# Environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Logs
+*.log
+logs/
+
+# Local files
+*.local
+
+# Editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
