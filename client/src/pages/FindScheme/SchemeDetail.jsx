@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "https://my-scheme.onrender.com";
 const normalizeUrl = (value) => { const url = String(value || "").trim(); if (/^https?:\/\//i.test(url)) return url; if (/^www\./i.test(url)) return `https://${url}`; return null; };
 
 function linkify(text) {
