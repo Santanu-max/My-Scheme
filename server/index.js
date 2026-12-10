@@ -1,3 +1,4 @@
+
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
@@ -30,11 +31,6 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ success: false, message: "Something went wrong" });
 });
 
-app.use(
-  "/api/schemes",
-  schemeRoutes
-);
-
 const PORT = Number(process.env.PORT) || 8000;
 
 const start = async () => {
@@ -48,3 +44,4 @@ const start = async () => {
 };
 
 start();
+
