@@ -17,7 +17,7 @@ import transportImg from "../assets/Transport.svg";
 import travelTourismImg from "../assets/Travel.svg";
 import utilitySanitationImg from "../assets/Utility.svg";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "https://my-scheme.onrender.com";
 
 /* =========================================================
    EXACTLY 15 CATEGORIES
