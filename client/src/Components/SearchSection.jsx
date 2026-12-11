@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://my-scheme.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 /* =========================================================
    ICONS
@@ -130,7 +130,7 @@ function SearchSection() {
   ======================================================= */
 
   return (
-    <section className="bg-white px-4 pb-12 pt-24 sm:px-6 sm:pt-28 lg:px-8">
+    <section className="bg-white px-4 pb-8 pt-8 sm:px-6 sm:pb-12 sm:pt-16 lg:pt-28 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-green-700">
@@ -178,16 +178,16 @@ function SearchSection() {
             REAL DATABASE STATS (each box filters the search page)
         ================================================= */}
 
-        <div className="mx-auto mt-16 w-full px-4 sm:mt-24 sm:px-8 lg:w-3/5 lg:px-0">
-          <div className="grid grid-cols-1 items-stretch justify-center gap-6 sm:grid-cols-3 md:gap-10">
+        <div className="mx-auto mt-8 w-full sm:mt-16 lg:mt-24 lg:w-4/5 xl:w-3/5">
+          <div className="grid grid-cols-1 items-stretch justify-center gap-3 sm:grid-cols-3 sm:gap-4 md:gap-8">
             {STATS.map(({ count, label, to, bg }) => (
               <button
                 key={label}
                 type="button"
                 onClick={() => navigate(to)}
-                className={`group flex min-h-[120px] flex-1 cursor-pointer flex-col items-center justify-center rounded-xl p-8 shadow transition-all duration-300 hover:shadow-md sm:min-h-[130px] ${bg}`}
+                className={`group flex min-h-[96px] flex-1 cursor-pointer flex-col items-center justify-center rounded-xl p-4 shadow transition-all duration-300 hover:shadow-md sm:min-h-[130px] ${bg}`}
               >
-                <span className="mb-2 text-2xl font-semibold text-gray-900 sm:text-5xl">
+                <span className="mb-2 text-3xl font-semibold text-gray-900 md:text-4xl xl:text-5xl">
                   {loading ? "..." : `${formatNumber(count)}+`}
                 </span>
 

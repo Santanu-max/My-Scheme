@@ -17,7 +17,7 @@ import transportImg from "../assets/Transport.svg";
 import travelTourismImg from "../assets/Travel.svg";
 import utilitySanitationImg from "../assets/Utility.svg";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://my-scheme.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 /* =========================================================
    EXACTLY 15 CATEGORIES
@@ -122,7 +122,7 @@ function Categories() {
   ======================================================= */
 
   return (
-    <section id="categories" className="scroll-mt-24 bg-white px-6 py-12 sm:px-10 md:px-14 lg:px-20 xl:px-28">
+    <section id="categories" className="scroll-mt-24 bg-white px-4 py-10 sm:px-10 sm:py-12 md:px-14 lg:px-20 xl:px-28">
       <div className="mx-auto max-w-7xl">
         {/* Heading (narrow, centered, two lines) */}
 
@@ -139,14 +139,14 @@ function Categories() {
 
         {/* 15 Categories */}
 
-        <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 md:gap-x-8 lg:grid-cols-5 lg:gap-x-6">
+        <div className="mt-8 grid grid-cols-2 gap-x-3 sm:mt-12 sm:gap-x-5 gap-y-8 md:grid-cols-3 md:gap-x-8 lg:grid-cols-5 lg:gap-x-6">
           {CATEGORIES.map(({ name, image }) => {
             const count = counts[normalizeCategory(name)];
 
             return (
               <div
                 key={name}
-                className="group flex cursor-pointer flex-col items-center py-2 text-center"
+                className="group flex min-w-0 cursor-pointer flex-col items-center py-2 text-center"
                 title={name}
                 onClick={() => handleCategoryClick(name)}
               >
@@ -192,8 +192,8 @@ function Categories() {
 
                 {/* Category Name */}
 
-                <p className="m-0 max-w-[10rem] text-base font-normal leading-5 text-slate-800 transition-all ease-in-out md:text-lg">
-                  {name}
+                <p className="m-0 w-full max-w-[10rem] break-words text-sm sm:text-base font-normal leading-5 text-slate-800 transition-all ease-in-out md:text-lg">
+                  {name.replace(/,(?=\S)/g, ", ")}
                 </p>
               </div>
             );

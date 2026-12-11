@@ -35,7 +35,7 @@ function HeroSlider() {
   const navigate = useNavigate();
 
   return (
-    <div className="w-full">
+    <div className="hero-slider w-full pt-[72px] md:pt-0">
       <Swiper
         modules={[Autoplay, Navigation]}
         slidesPerView={1}

@@ -23,7 +23,7 @@ function Screen1() {
 
   return (
     <div>
-      <button type="button" onClick={() => navigate("/")} className="mb-6 text-sm font-bold text-slate-500 hover:text-green-700">← Home</button>
+      <button type="button" onClick={() => navigate("/")} className="mb-6 block w-fit text-sm font-bold text-slate-500 hover:text-green-700">← Home</button>
       <span className="text-xs font-extrabold uppercase tracking-widest text-green-700">About you</span>
       <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Let’s start with the basics</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">

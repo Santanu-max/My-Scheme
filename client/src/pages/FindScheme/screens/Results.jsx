@@ -3,9 +3,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useFormContext } from "../../../context/FormContext.jsx";
 import SchemeCard from "../../../Components/SchemeCard";
 import { describeAnswers } from "../WizardParts.jsx";
-import Loading from "../../../Components/Loading.jsx";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://my-scheme.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const PAGE_SIZE = 10;
 
 /* myScheme-style colours (approximate) */
@@ -123,7 +122,7 @@ function FilterSidebar({ filters, facets, onToggle, onReset, hasActive }) {
   const [open, setOpen] = useState({});
 
   return (
-    <aside className="h-fit rounded-2xl bg-white p-6 shadow-sm lg:sticky lg:top-24">
+    <aside className="h-fit rounded-2xl bg-white p-4 shadow-sm sm:p-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
       <div className="flex items-center justify-between border-b-2 border-slate-200 pb-4">
         <h2 className="text-xl font-semibold" style={{ color: INDIGO }}>
           Filter By
@@ -260,7 +259,6 @@ export default function Results() {
   const [facets, setFacets] = useState(null);
   const [bestCount, setBestCount] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [hasLoaded, setHasLoaded] = useState(false);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
   const [searchInput, setSearchInput] = useState(q);
@@ -336,10 +334,7 @@ export default function Results() {
           setError("We couldn't calculate matches right now. Please try again.");
         }
       } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-          setHasLoaded(true);
-        }
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
 
@@ -437,12 +432,6 @@ export default function Results() {
 
   /* ----------------------------- BODY ----------------------------- */
 
-  // Show the full-screen loader while the first wizard-results request runs.
-  // Later filter, search, and pagination requests keep the existing skeletons.
-  if (loading && !hasLoaded) {
-    return <Loading />;
-  }
-
   let body;
 
   if (loading) {
@@ -460,7 +449,7 @@ export default function Results() {
           Something went wrong
         </h2>
         <p className="mt-2 text-base" style={{ color: MUTED }}>{error}</p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => setRetryCount((count) => count + 1)}
@@ -491,7 +480,7 @@ export default function Results() {
             ? `None of your matched schemes contain "${q}". Try different words or clear the search.`
             : "Try removing a filter, adjusting your answers, or browse the complete scheme search."}
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           {q && (
             <button
               type="button"
@@ -568,10 +557,11 @@ export default function Results() {
             <button
               type="button"
               disabled={page === 1}
+              aria-label="Previous page"
               onClick={() => changePage(page - 1)}
               className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              ← Previous
+              ←<span className="hidden sm:inline"> Previous</span>
             </button>
 
             {pageNumbers.map((number) =>
@@ -600,10 +590,11 @@ export default function Results() {
             <button
               type="button"
               disabled={page >= totalPages}
+              aria-label="Next page"
               onClick={() => changePage(page + 1)}
               className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Next →
+              <span className="hidden sm:inline">Next </span>→
             </button>
           </div>
         )}
@@ -615,9 +606,9 @@ export default function Results() {
 
   return (
     <div className="results-font w-full">
-      <div className="grid gap-7 lg:grid-cols-[minmax(280px,24%)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:gap-7 lg:grid-cols-[minmax(280px,24%)_minmax(0,1fr)]">
         {/* Sidebar */}
-        <div>
+        <div className="min-w-0">
           <button
             type="button"
             onClick={() => setShowFilters((value) => !value)}
@@ -660,7 +651,7 @@ export default function Results() {
 
           <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-1">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <p className="text-xl" style={{ color: "#6b7a99" }}>
+              <p className="text-base sm:text-xl" style={{ color: "#6b7a99" }}>
                 We found{" "}
                 <span className="font-semibold" style={{ color: INDIGO }}>
                   {loading ? "…" : total.toLocaleString("en-IN")}
@@ -680,14 +671,14 @@ export default function Results() {
               <button
                 type="button"
                 onClick={saveProfile}
-                className="text-lg font-medium"
+                className="text-base font-medium sm:text-lg"
                 style={{ color: PURPLE }}
               >
                 {saved ? "Saved ✓" : "Save Profile"}
               </button>
             </div>
 
-            <label className="flex items-center gap-2 text-lg" style={{ color: MUTED }}>
+            <label className="flex items-center gap-2 text-base sm:text-lg" style={{ color: MUTED }}>
               Sort :
               <select
                 value={sort}

@@ -21,7 +21,7 @@ export function StepHeader({ eyebrow, title, description, backTo }) {
       <button
         type="button"
         onClick={() => (backTo ? navigate(backTo) : navigate(-1))}
-        className="mb-6 text-sm font-bold text-slate-500 hover:text-green-700"
+        className="mb-6 block w-fit text-sm font-bold text-slate-500 hover:text-green-700"
       >
         ← Back
       </button>

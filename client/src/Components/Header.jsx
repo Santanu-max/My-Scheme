@@ -24,6 +24,10 @@ function Header() {
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the phone/tablet menu after moving to another page.
+  useEffect(() => setMenuOpen(false), [location.pathname]);
 
   // The search page has its own search bar, so hide the header one there.
   const isSearchPage =
@@ -38,7 +42,7 @@ function Header() {
   }, []);
 
   // Transparent at the top of every page, solid once the user scrolls.
-  const solidHeader = scrolled;
+  const solidHeader = scrolled || menuOpen;
 
   return (
     <header
@@ -78,7 +82,7 @@ function Header() {
         </button>
         )}
 
-        <nav className="flex shrink-0 items-center gap-3 sm:gap-6">
+        <nav className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ul className="hidden items-center gap-6 text-sm font-semibold lg:flex">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
@@ -103,8 +107,35 @@ function Header() {
             <SearchIcon size={20} />
           </button>
           )}
+
+          {/* Phones and tablets: menu button */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white/90 text-xl text-gray-700 lg:hidden"
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
         </nav>
       </div>
+
+      {menuOpen && (
+        <ul className="border-t border-gray-100 bg-white px-4 py-2 shadow-md lg:hidden">
+          {[...NAV_LINKS, { label: "Sign in", to: "/signin" }].map((link) => (
+            <li key={link.label}>
+              <Link
+                to={link.to}
+                onClick={() => setMenuOpen(false)}
+                className="block rounded-lg px-3 py-3 text-sm font-semibold text-gray-700 hover:bg-green-50"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </header>
   );
 }

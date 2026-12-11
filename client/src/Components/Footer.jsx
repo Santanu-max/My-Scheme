@@ -9,6 +9,7 @@ const EXPLORE_LINKS = [
   { label: "Home", to: "/" },
   { label: "Search Schemes", to: "/search" },
   { label: "Find a Scheme", to: "/find-scheme" },
+  { label: "Sign in", to: "/signin" },
 ];
 
 // Names match the category names used on the home page and in the database.
@@ -67,7 +68,7 @@ function ColumnTitle({ children }) {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#1b2440] text-slate-100">
+    <footer className="relative hidden overflow-hidden md:block bg-[#1b2440] text-slate-100">
       {/* Tricolour strip */}
       <div className="flex h-1.5 w-full">
         <span className="flex-1 bg-[#FF9933]" />

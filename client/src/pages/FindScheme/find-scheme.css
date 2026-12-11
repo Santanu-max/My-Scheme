@@ -1,7 +1,7 @@
 .find-scheme-page {
   position: relative;
   min-height: calc(100vh - 76px);
-  overflow: hidden;
+  overflow: clip; /* clips the glows without breaking the sticky filter */
   background:
     radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.1), transparent 28%),
     linear-gradient(180deg, #f6faf7 0%, #ffffff 55%, #f6faf7 100%);

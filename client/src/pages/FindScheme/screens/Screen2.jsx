@@ -9,7 +9,7 @@ function Screen2() {
   const [state, setState] = useState(formData.state || ""); const [area, setArea] = useState(formData.area || "");
   const next = () => { updateForm({ state, area }); navigate("/find-scheme/screen-3"); };
   return <div>
-    <button type="button" onClick={() => navigate(-1)} className="mb-6 text-sm font-bold text-slate-500 hover:text-green-700">← Back</button>
+    <button type="button" onClick={() => navigate(-1)} className="mb-6 block w-fit text-sm font-bold text-slate-500 hover:text-green-700">← Back</button>
     <span className="text-xs font-extrabold uppercase tracking-widest text-green-700">Location</span>
     <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Where do you live?</h2>
     <p className="mt-2 text-sm leading-6 text-slate-600">The dataset contains state/UT and Central schemes. Location is optional, but it improves ranking.</p>

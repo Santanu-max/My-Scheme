@@ -5,7 +5,7 @@ function SingleChoiceScreen({ field, question, description, options, nextRoute }
   const navigate = useNavigate(); const { formData, updateForm } = useFormContext(); const { onResetClick } = useOutletContext();
   const value = formData[field] || "";
   return <div>
-    <button type="button" onClick={() => navigate(-1)} className="mb-6 text-sm font-bold text-slate-500 hover:text-green-700">← Back</button>
+    <button type="button" onClick={() => navigate(-1)} className="mb-6 block w-fit text-sm font-bold text-slate-500 hover:text-green-700">← Back</button>
     <span className="text-xs font-extrabold uppercase tracking-widest text-green-700">Your need</span>
     <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{question}</h2>
     {description && <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>}

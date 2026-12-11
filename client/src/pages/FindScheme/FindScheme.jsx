@@ -50,7 +50,7 @@ function FindScheme() {
       <div className="find-scheme-glow find-scheme-glow-two" />
 
       <div
-        className={`mx-auto py-10 sm:py-14 ${
+        className={`mx-auto py-6 sm:py-14 ${
           isResults
             ? "max-w-none px-4 sm:px-6"
             : "max-w-3xl px-4 sm:px-6 lg:px-8"
@@ -65,7 +65,7 @@ function FindScheme() {
               <span className="inline-flex rounded-full border border-green-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-700 shadow-sm">
                 Personalised Scheme Finder
               </span>
-              <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+              <h1 className="mt-4 text-2xl font-black tracking-tight text-slate-950 sm:text-4xl">
                 Find schemes that fit your situation
               </h1>
               <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">

@@ -19,22 +19,22 @@ function SchemeCard({ scheme }) {
   const schemePath = scheme.slug ? `/schemes/${scheme.slug}` : "/search";
 
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-green-300 hover:shadow-lg sm:p-6">
+    <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-green-300 hover:shadow-lg sm:p-6">
       <div>
         <div className="min-w-0">
           {/* Header: name + ministry, Online/Offline in the corner */}
-          <div className="flex items-start justify-between gap-3">
-            <div>
+          <div className="flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
+            <div className="min-w-0">
               <Link
                 to={schemePath}
-                className="block break-words text-2xl font-medium leading-8 hover:text-green-700"
+                className="block break-words text-lg font-medium leading-7 sm:text-2xl sm:leading-8 hover:text-green-700"
                 style={{ color: INK }}
               >
                 {scheme.schemeName || "Untitled scheme"}
               </Link>
 
               {scheme.ministry && (
-                <p className="mt-2 text-lg" style={{ color: MUTED }}>
+                <p className="mt-2 text-sm sm:text-lg" style={{ color: MUTED }}>
                   {scheme.ministry}
                 </p>
               )}
@@ -53,7 +53,7 @@ function SchemeCard({ scheme }) {
           {/* One-liner */}
           {scheme.shortDescription && (
             <p
-              className="mt-3 line-clamp-2 text-base leading-7"
+              className="mt-3 line-clamp-3 text-sm leading-6 sm:line-clamp-2 sm:text-base sm:leading-7"
               style={{ color: INK }}
             >
               {scheme.shortDescription}

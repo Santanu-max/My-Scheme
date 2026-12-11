@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SchemeCard from "../Components/SchemeCard";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://my-scheme.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const PAGE_SIZE = 10;
 
@@ -469,12 +469,12 @@ function Search() {
             HEADER
         ================================================= */}
 
-        <div className="rounded-3xl bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-3xl bg-white p-4 shadow-sm sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[.18em] text-green-700">
             Scheme Search
           </p>
 
-          <h1 className="mt-1 text-3xl font-semibold text-[#212b36]">
+          <h1 className="mt-1 text-2xl font-semibold sm:text-3xl text-[#212b36]">
             Search Government Schemes
           </h1>
 
@@ -485,8 +485,8 @@ function Search() {
 
           {/* Search */}
 
-          <form onSubmit={submit} className="mt-6 flex gap-2">
-            <div className="relative flex-1">
+          <form onSubmit={submit} className="mt-6 flex flex-col gap-2 sm:flex-row">
+            <div className="relative min-w-0 sm:flex-1">
               <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
 
               <input
@@ -510,7 +510,7 @@ function Search() {
             MOBILE FILTER BUTTON
         ================================================= */}
 
-        <div className="mt-7 lg:hidden">
+        <div className="mt-5 lg:hidden">
           <button
             type="button"
             onClick={() => setShowFilters((value) => !value)}
@@ -532,7 +532,7 @@ function Search() {
             MAIN CONTENT
         ================================================= */}
 
-        <div className="mt-7 grid gap-7 lg:grid-cols-[290px_minmax(0,1fr)]">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-7 lg:gap-7 lg:grid-cols-[290px_minmax(0,1fr)]">
           {/* =================================================
               FILTER SIDEBAR
           ================================================= */}
@@ -540,7 +540,7 @@ function Search() {
           <aside
             className={`${
               showFilters ? "block" : "hidden"
-            } h-fit rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-24 lg:block`}
+            } h-fit rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto`}
           >
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <div>
@@ -773,10 +773,11 @@ function Search() {
                     <button
                       type="button"
                       disabled={page === 1}
+                      aria-label="Previous page"
                       onClick={() => changePage(page - 1)}
                       className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[#212b36] disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      ← Previous
+                      ←<span className="hidden sm:inline"> Previous</span>
                     </button>
 
                     {/* Numbers */}
@@ -811,10 +812,11 @@ function Search() {
                     <button
                       type="button"
                       disabled={page === totalPages}
+                      aria-label="Next page"
                       onClick={() => changePage(page + 1)}
                       className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[#212b36] disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      Next →
+                      <span className="hidden sm:inline">Next </span>→
                     </button>
                   </div>
                 )}
